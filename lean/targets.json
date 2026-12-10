@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092358-068B-separable-occupied-diagonal-lower-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$ and $e\\in\\mathbb Z$, let $M_n(e)$ count the permutations $\\sigma$ of $[n]=\\{1,\\ldots,n\\}$ that avoid both classical patterns $2413$ and $3142$, are indecomposable as a direct sum, and have at least one position $j$ with $j-\\sigma(j)=e$. For each fixed $e$, count a permutation once even if several positions realize $e$.\n\nPut $b=\\sqrt{2}-1$, $\\rho=b^2$, $a=1-b$, and\n$$\nO(e)=\\frac{2}{a}\\sum_{n=1}^{\\infty}\\rho^n M_n(e).\n$$\nDetermine whether there is a single real $c_*>0$ such that for every $e\\in\\mathbb Z$,\n$$\nO(e)\\ge\\frac{c_*}{\\sqrt{2+|e|}\\,\\log(2+|e|)}.\n$$",
+          "title": "A uniform occupied-diagonal lower bound for sum-indecomposable separable permutations",
+          "value": "A positive answer would control the critical weighted occupation of sum-indecomposable separable permutations at every integer displacement, with an explicit power and logarithmic scale."
+        },
+        "zh": {
+          "statement": "对正整数 $n$ 和 $e\\in\\mathbb Z$，令 $M_n(e)$ 为 $[n]=\\{1,\\ldots,n\\}$ 上满足下列条件的排列 $\\sigma$ 的个数。排列同时避免经典模式 $2413$ 和 $3142$，不能分解成两个非空排列的直和，并且至少有一个位置 $j$ 满足 $j-\\sigma(j)=e$。对每个固定的 $e$，即使有多个位置满足等式，同一个排列也只计一次。\n\n令 $b=\\sqrt{2}-1$、$\\rho=b^2$、$a=1-b$，并定义\n$$\nO(e)=\\frac{2}{a}\\sum_{n=1}^{\\infty}\\rho^n M_n(e).\n$$\n问是否存在同一个实数 $c_*>0$，使对所有 $e\\in\\mathbb Z$ 都有\n$$\nO(e)\\ge\\frac{c_*}{\\sqrt{2+|e|}\\,\\log(2+|e|)}.\n$$",
+          "title": "直和不可分解的可分排列的对角线占据质量统一下界",
+          "value": "若答案为肯定，就能用明确的幂次和对数尺度，在所有整数位移上控制直和不可分解可分排列的临界加权占据质量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "TrureTuring"
+        ],
+        "locator": "TrureTuring, Problems/separable-occupied-diagonal-lower-bound.md, Problem, lines 13–32, fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4, issue #15063. Motivating paper arXiv:2608.27583v1, Definitions 2, 5–6 and equations (2)–(4), pp. 2, 4–7.",
+        "path": "README.md",
+        "prior_credit": "Dougherty-Bliss, Galván, Polley, and Shuster introduced the diagonal generating functions and gave their decomposition equations. TrureTuring’s cited comparison theorem proves convergence of the occupied-count series and compares the actual mass with any admissible subsolution. The construction of a global subsolution with the required logarithmic lower bound remains open in the fixed dossier.",
+        "revision": "38b54d17327f8020c95ed2ea6debd33147f905e9",
+        "sha256": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8"
+      },
+      "state": "preparing",
+      "target_digest": "d1e13adea8f60c937be7670a77cabfe6876c7f5523381c993a65af136acf1b45"
+    }
+  }
 }
