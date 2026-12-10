@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For lengths one through three no embedding of four positions exists, so every permutation of those lengths avoids both patterns.",
+      "clause": "permutations-and-patterns",
+      "conclusion": "Subtracting one from each pattern value converts 2413 to [1, 3, 0, 2] and 3142 to [2, 0, 3, 1]. The same two patterns are excluded.",
+      "definitions": "The positions form an increasing embedding of four indices. Comparing all pairs of values reproduces the relative order of the classical pattern.",
+      "dependencies": "The target uses Mathlib finite permutations, order embeddings, and finite cardinalities. Paper §1, p. 2 identifies the class with Av(2413, 3142).",
+      "hypotheses": "The counted permutation must avoid both patterns, enforced by the two negated occurrence predicates in occupiedCount.",
+      "nonvacuity": "The increasing and decreasing permutations avoid both patterns at every positive length. The decreasing permutations also pass the direct-sum indecomposability test.",
+      "quantifiers": "For each positive length, the pattern test ranges over position embeddings and checks every pair of pattern indices.",
+      "scope_and_credit": "Page 2 identifies the avoidance class and cites prior literature. The fixed TrureTuring dossier uses that class for its occupied-mass question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint cuts are excluded. At length one no proper cut exists, so the singleton qualifies as indecomposable.",
+      "clause": "proper-direct-cut",
+      "conclusion": "The cross-cut ordering forces the first block to consist of the m smallest values, which gives a direct sum. The count negates existence of any such cut.",
+      "definitions": "Under the shift from one-based to zero-based positions, the cross-cut condition becomes i.val < m and m ≤ j.val.",
+      "dependencies": "Paper Definition 2 and the direct-sum operation on p. 2 identify proper cuts with decompositions into two nonempty permutations.",
+      "hypotheses": "The inequalities 0 < m and m < n ensure both blocks are nonempty. A cut requires every left value to be strictly below every right value.",
+      "nonvacuity": "The permutation 21 passes the indecomposability test, and 12 has the proper cut at m equal to one.",
+      "quantifiers": "The cut test asks for a single proper split m and requires the comparison for every position pair across that split.",
+      "scope_and_credit": "The paper supplies the direct-sum definition. The TrureTuring dossier chooses the direct-sum indecomposable family for the normalized bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A displacement with absolute value at least n has no witness. The singleton hits zero, and 21 hits both minus one and one.",
+      "clause": "diagonal-occupancy-count",
+      "conclusion": "Multiple positions with the same displacement satisfy the same existence predicate, so they contribute just one unit to M_n(e).",
+      "definitions": "The subtype contains permutations, each carrying proof of avoidance, indecomposability, and existence of a hit. Nat.card counts its elements.",
+      "dependencies": "Paper Definition 5 counts each permutation once at a given occupied diagonal. Definition 6 and equation (2) identify the skew-sum class plus the singleton for this choice of family.",
+      "hypotheses": "Both indices are cast to integers before subtraction. Passing from one-based to zero-based indexing subtracts one from both and preserves the difference.",
+      "nonvacuity": "The decreasing permutation of length |e|+1 hits e at an endpoint for nonzero e, and the singleton hits e equal to zero.",
+      "quantifiers": "For each fixed n and each integer e a qualifying permutation needs some position j in Fin n with the prescribed signed difference.",
+      "scope_and_credit": "The paper supplies the occupancy convention. Dossier lines 15–18 specify its use for the direct-sum indecomposable count in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero term is excluded by k+1. At e equal to zero the first term of the raw sum is rho from the singleton.",
+      "clause": "normalized-critical-mass",
+      "conclusion": "The definition gives O(e) equal to the critical occupied series multiplied by 2/a. Dossier lines 25–26 write the raw series as C = (a/2)O.",
+      "definitions": "The real parameters are b equal to square root of two minus one, rho equal to b squared, and a equal to one minus b. The factor 2/a multiplies the entire sum.",
+      "dependencies": "The dossier records critical summability. Paper equation (7) also bounds the nonnegative summands by rho^n s_n, of order n to the power minus three halves, since rho is the reciprocal Schröder growth constant.",
+      "hypotheses": "The parameters are fixed before e is chosen. Each natural count is cast to a real and weighted by rho raised to the corresponding positive length.",
+      "nonvacuity": "The factor 2/a is positive and each series term is nonnegative. At zero the singleton supplies a strictly positive contribution.",
+      "quantifiers": "For each integer e, the real-valued series sums the terms at lengths n = k+1 with k ranging over all natural numbers.",
+      "scope_and_credit": "Dossier lines 17–26 supply the critical parameters and normalization. The paper supplies the diagonal count and the Schröder growth asymptotic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e equal to zero the denominator is the positive product of square root of two and natural logarithm of two. The argument is at least two throughout.",
+      "clause": "positive-length-singleton-and-log",
+      "conclusion": "At length one the count is one for e equal to zero and zero for the other integers. The argument to the logarithm is 2 plus the absolute displacement.",
+      "definitions": "The k+1 index enforces the positive-length convention. The real-valued function Real.log supplies the natural logarithm in the denominator.",
+      "dependencies": "Paper equation (2) retains the length-one term on diagonal zero, and Mathlib Real.log represents the natural logarithm used by the frozen manuscript.",
+      "hypotheses": "For the singleton, both avoidance and the absence of a proper cut hold, and its only position has displacement zero.",
+      "nonvacuity": "The singleton yields an actual occupied object at zero, and negative as well as positive displacements are included in the same target.",
+      "quantifiers": "The sum starts at length one for every integer e. The singleton contributes if and only if e equals zero, which remains in the final quantifier.",
+      "scope_and_credit": "The paper and the dossier both retain the singleton. The dossier lower bound uses the logarithmic factor whose base the frozen manuscript specifies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target covers zero and both displacement signs. At zero the denominator is square root of two times natural logarithm of two.",
+      "clause": "uniform-lower-bound",
+      "conclusion": "Lean writes fraction ≤ normalizedOccupation e, which is O(e) ≥ that same fraction. The square root and logarithm multiply inside the fraction denominator.",
+      "definitions": "The cast of e.natAbs gives the real absolute displacement. The square root and natural logarithm use the same argument 2 plus that absolute displacement.",
+      "dependencies": "The target uses Mathlib and the preceding actual-count definitions. The fixed dossier records a comparison for admissible subsolutions and leaves construction of the global subsolution open.",
+      "hypotheses": "The witness c must be strictly positive. The target imposes no extra assumption on the integer e or on any separately supplied subsolution.",
+      "nonvacuity": "The right-hand side in the manuscript is positive whenever the witness is positive and e is an integer. Positivity at a single displacement cannot supply the uniform witness.",
+      "quantifiers": "The statement first requires a positive real c and then universally quantifies integer e, so the same c must work at every displacement.",
+      "scope_and_credit": "TrureTuring dossier lines 13–32 and issue 15063 state the exact uniform lower bound. Paper Conjecture 15 concerns the asymptotic proportion of separable derangements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9231bdf7cd25b5a9e567305f80748a6998bf4fd9ff823249fc01ad232c59e182",
+  "repository": "lean4human/L4H-20261210-092358-068B-separable-occupied-diagonal-lower-bound",
+  "reviewer_operation": "site-review-T5ZdgSGmwly1zAwVIoTuoFSN-wqpMvZg9Q4_DjB4a_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original statement and assumptions in the frozen README account for every mathematical clause in the fixed dossier at lines 13–32. The audit follows the actual finite permutations and avoidance predicates, the proper direct cut, the existence-based diagonal count, the critical normalization and the positive-length convention through to the positive real witness and its universal integer inequality. Paper Definitions 2 and 5–6 and equations (2)–(4) support the combinatorial definitions, while the fixed dossier supplies the normalization and exact question. The singleton and the natural logarithm are also accounted for.",
+  "source_digest": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8",
+  "target_id": "proposition"
+}

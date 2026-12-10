@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$ and $e\\in\\mathbb Z$, let $M_n(e)$ count the permutations $\\sigma$ of $[n]=\\{1,\\ldots,n\\}$ that avoid both classical patterns $2413$ and $3142$",
+      "id": "permutations-and-patterns",
+      "lean_fragment": "private def occupiedContains {n : ℕ} (pat : Fin 4 → Fin 4)\n    (σ : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin 4 ↪o Fin n, ∀ i j : Fin 4, pat i < pat j ↔ σ (f i) < σ (f j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper direct cut of $\\sigma$ is an integer $m$ with $0<m<n$ such that $\\sigma(i)<\\sigma(j)$ for all $1\\le i\\le m<j\\le n$. Direct-sum indecomposability means that no such cut exists.",
+      "id": "proper-direct-cut",
+      "lean_fragment": "private def occupiedHasDirectCut {n : ℕ} (σ : Equiv.Perm (Fin n)) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ m < n ∧\n    ∀ i j : Fin n, i.val < m → m ≤ j.val → σ i < σ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and have at least one position $j$ with $j-\\sigma(j)=e$. For each fixed $e$, count a permutation once even if several positions realize $e$.",
+      "id": "diagonal-occupancy-count",
+      "lean_fragment": "private noncomputable def occupiedCount (n : ℕ) (e : ℤ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin n) //\n    ¬occupiedContains (![1, 3, 0, 2]) σ ∧\n    ¬occupiedContains (![2, 0, 3, 1]) σ ∧\n    ¬occupiedHasDirectCut σ ∧\n    ∃ j : Fin n, (j.val : ℤ) - ((σ j).val : ℤ) = e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $b=\\sqrt{2}-1$, $\\rho=b^2$, $a=1-b$, and\n$$\nO(e)=\\frac{2}{a}\\sum_{n=1}^{\\infty}\\rho^n M_n(e).\n$$",
+      "id": "normalized-critical-mass",
+      "lean_fragment": "private noncomputable def occupiedB : ℝ := Real.sqrt 2 - 1\nprivate noncomputable def occupiedRho : ℝ := occupiedB ^ 2\nprivate noncomputable def occupiedA : ℝ := 1 - occupiedB\n\nprivate noncomputable def normalizedOccupation (e : ℤ) : ℝ :=\n  (2 / occupiedA) *\n    (∑' k : ℕ, occupiedRho ^ (k + 1) * (occupiedCount (k + 1) e : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Only positive lengths contribute, and the singleton contributes exactly at $e=0$. The logarithm is natural.",
+      "id": "positive-length-singleton-and-log",
+      "lean_fragment": "(∑' k : ℕ, occupiedRho ^ (k + 1) * (occupiedCount (k + 1) e : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∀ e : ℤ,\n    c / (Real.sqrt (2 + (e.natAbs : ℝ)) * Real.log (2 + (e.natAbs : ℝ))) ≤\n      normalizedOccupation e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether there is a single real $c_*>0$ such that for every $e\\in\\mathbb Z$,\n$$\nO(e)\\ge\\frac{c_*}{\\sqrt{2+|e|}\\,\\log(2+|e|)}.\n$$",
+      "id": "uniform-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∀ e : ℤ,\n    c / (Real.sqrt (2 + (e.natAbs : ℝ)) * Real.log (2 + (e.natAbs : ℝ))) ≤\n      normalizedOccupation e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38b54d17327f8020c95ed2ea6debd33147f905e9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition defines the mass using actual permutations and records the existence of one positive real constant for the lower estimate at every integer displacement.",
+      "credit": "Dougherty-Bliss, Galván, Polley, and Shuster develop the diagonal-counting framework in arXiv:2608.27583v1. The fixed TrureTuring dossier and issue 15063 state the exact normalized question and record the partial comparison theorem.",
+      "motivation": "Diagonal generating functions organize separable permutations by signed displacement. Evaluating each occupied coefficient series at the critical weight leads to the question of a uniform lower estimate on the normalized mass.",
+      "statement": "For a positive integer $n$ and $e\\in\\mathbb Z$, let $M_n(e)$ count the permutations $\\sigma$ of $[n]=\\{1,\\ldots,n\\}$ that avoid both classical patterns $2413$ and $3142$, are indecomposable as a direct sum, and have at least one position $j$ with $j-\\sigma(j)=e$. For each fixed $e$, count a permutation once even if several positions realize $e$.\n\nPut $b=\\sqrt{2}-1$, $\\rho=b^2$, $a=1-b$, and\n$$\nO(e)=\\frac{2}{a}\\sum_{n=1}^{\\infty}\\rho^n M_n(e).\n$$\nDetermine whether there is a single real $c_*>0$ such that for every $e\\in\\mathbb Z$,\n$$\nO(e)\\ge\\frac{c_*}{\\sqrt{2+|e|}\\,\\log(2+|e|)}.\n$$",
+      "title": "A uniform occupied-diagonal lower bound for sum-indecomposable separable permutations"
+    },
+    "zh": {
+      "contribution": "Lean 对实际排列计数，定义归一化质量，并把一个正实数同时控制所有整数位移的下界写成精确命题。",
+      "credit": "Dougherty-Bliss、Galván、Polley 和 Shuster 在 arXiv:2608.27583v1 中给出对角线计数框架。固定 TrureTuring 档案和 issue #15063 登记精确的归一化问题，档案记载已有次解比较定理。",
+      "motivation": "对角线生成函数按带符号的位移记录可分排列。在临界权重处取每条固定对角线的占据级数，引出归一化质量能否满足统一下界的问题。",
+      "statement": "对正整数 $n$ 和 $e\\in\\mathbb Z$，令 $M_n(e)$ 为 $[n]=\\{1,\\ldots,n\\}$ 上满足下列条件的排列 $\\sigma$ 的个数。排列同时避免经典模式 $2413$ 和 $3142$，不能分解成两个非空排列的直和，并且至少有一个位置 $j$ 满足 $j-\\sigma(j)=e$。对每个固定的 $e$，即使有多个位置满足等式，同一个排列也只计一次。\n\n令 $b=\\sqrt{2}-1$、$\\rho=b^2$、$a=1-b$，并定义\n$$\nO(e)=\\frac{2}{a}\\sum_{n=1}^{\\infty}\\rho^n M_n(e).\n$$\n问是否存在同一个实数 $c_*>0$，使对所有 $e\\in\\mathbb Z$ 都有\n$$\nO(e)\\ge\\frac{c_*}{\\sqrt{2+|e|}\\,\\log(2+|e|)}.\n$$",
+      "title": "直和不可分解的可分排列的对角线占据质量统一下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092358-068B-separable-occupied-diagonal-lower-bound",
+  "review_scope": {
+    "boundary_cases": "The empty permutation is excluded, the singleton contributes only at zero, and the square root and natural logarithm have argument at least two.",
+    "correspondence": {
+      "conclusion": "One real constant must give the stated power and logarithmic lower bound at every integer displacement.",
+      "correspondence": "Replacing indices by their zero-based values preserves order and signed differences. The index k+1 and the factor 2/a preserve the series, and Lean places the lower-bound fraction on the left of ≤.",
+      "definitions": "The definitions use finite permutations, avoidance of the two classical patterns, no proper direct cut, one count for a permutation hitting a fixed diagonal, and the normalized critical occupation series.",
+      "hypotheses": "Lengths are positive, displacements are integers, and the prospective real witness is strictly positive. The cut condition ranges over every cross-block index pair.",
+      "reviewer": "site-review-T5ZdgSGmwly1zAwVIoTuoFSN-wqpMvZg9Q4_DjB4a_w",
+      "scope": "The review covers the exact open dossier question at issue 15063. The paper records separate questions about separable derangement numbers and their limiting proportion.",
+      "source_statement": "The exact assertion is in the fixed TrureTuring dossier, Problem, lines 13–32, and issue 15063. The paper supplies the combinatorial background in Definitions 2, 5–6 and equations (2)–(4)."
+    },
+    "dependencies": "Target.lean imports Mathlib. The paper gives the avoidance and occupancy conventions, while the dossier gives the normalization and records the fixed comparison theorem and remaining estimates.",
+    "domains": "Positive lengths enter through successor indices on natural numbers. The permutations and positions use Fin n, the displacement type is ℤ, and both the mass and the lower-bound constant are real.",
+    "nonvacuity": "The decreasing permutation of length |e|+1 occupies diagonal e for each integer e, using an endpoint for nonzero e and the singleton at zero. The existence of one uniform positive constant is the substantive assertion.",
+    "preparer": "site-publication-38b54d17327f8020c95ed2ea6debd33147f905e9",
+    "reviewer": "site-review-T5ZdgSGmwly1zAwVIoTuoFSN-wqpMvZg9Q4_DjB4a_w",
+    "source_sha256": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8",
+    "target_digest": "d1e13adea8f60c937be7670a77cabfe6876c7f5523381c993a65af136acf1b45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "TrureTuring"
+    ],
+    "locator": "TrureTuring, Problems/separable-occupied-diagonal-lower-bound.md, Problem, lines 13–32, fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4, issue #15063. Motivating paper arXiv:2608.27583v1, Definitions 2, 5–6 and equations (2)–(4), pp. 2, 4–7.",
+    "path": "README.md",
+    "prior_credit": "Dougherty-Bliss, Galván, Polley, and Shuster introduced the diagonal generating functions and gave their decomposition equations. TrureTuring’s cited comparison theorem proves convergence of the occupied-count series and compares the actual mass with any admissible subsolution. The construction of a global subsolution with the required logarithmic lower bound remains open in the fixed dossier.",
+    "revision": "38b54d17327f8020c95ed2ea6debd33147f905e9",
+    "sha256": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8"
+  },
+  "source_digest": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8",
+  "sources": {
+    "README.md": {
+      "sha256": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def occupiedContains {n : ℕ} (pat : Fin 4 → Fin 4)\n    (σ : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin 4 ↪o Fin n, ∀ i j : Fin 4, pat i < pat j ↔ σ (f i) < σ (f j)\n\nprivate def occupiedHasDirectCut {n : ℕ} (σ : Equiv.Perm (Fin n)) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ m < n ∧\n    ∀ i j : Fin n, i.val < m → m ≤ j.val → σ i < σ j\n\nprivate noncomputable def occupiedCount (n : ℕ) (e : ℤ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin n) //\n    ¬occupiedContains (![1, 3, 0, 2]) σ ∧\n    ¬occupiedContains (![2, 0, 3, 1]) σ ∧\n    ¬occupiedHasDirectCut σ ∧\n    ∃ j : Fin n, (j.val : ℤ) - ((σ j).val : ℤ) = e}\n\nprivate noncomputable def occupiedB : ℝ := Real.sqrt 2 - 1\nprivate noncomputable def occupiedRho : ℝ := occupiedB ^ 2\nprivate noncomputable def occupiedA : ℝ := 1 - occupiedB\n\nprivate noncomputable def normalizedOccupation (e : ℤ) : ℝ :=\n  (2 / occupiedA) *\n    (∑' k : ℕ, occupiedRho ^ (k + 1) * (occupiedCount (k + 1) e : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∀ e : ℤ,\n    c / (Real.sqrt (2 + (e.natAbs : ℝ)) * Real.log (2 + (e.natAbs : ℝ))) ≤\n      normalizedOccupation e\n",
+    "state": "preparing",
+    "target_digest": "d1e13adea8f60c937be7670a77cabfe6876c7f5523381c993a65af136acf1b45"
+  },
+  "target_id": "proposition"
+}
