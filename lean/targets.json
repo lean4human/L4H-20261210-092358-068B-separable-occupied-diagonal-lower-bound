@@ -24,6 +24,30 @@
           "value": "若答案为肯定，就能用明确的幂次和对数尺度，在所有整数位移上控制直和不可分解可分排列的临界加权占据质量。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation is excluded, the singleton contributes only at zero, and the square root and natural logarithm have argument at least two.",
+        "correspondence": {
+          "conclusion": "One real constant must give the stated power and logarithmic lower bound at every integer displacement.",
+          "correspondence": "Replacing indices by their zero-based values preserves order and signed differences. The index k+1 and the factor 2/a preserve the series, and Lean places the lower-bound fraction on the left of ≤.",
+          "definitions": "The definitions use finite permutations, avoidance of the two classical patterns, no proper direct cut, one count for a permutation hitting a fixed diagonal, and the normalized critical occupation series.",
+          "hypotheses": "Lengths are positive, displacements are integers, and the prospective real witness is strictly positive. The cut condition ranges over every cross-block index pair.",
+          "reviewer": "site-review-T5ZdgSGmwly1zAwVIoTuoFSN-wqpMvZg9Q4_DjB4a_w",
+          "scope": "The review covers the exact open dossier question at issue 15063. The paper records separate questions about separable derangement numbers and their limiting proportion.",
+          "source_statement": "The exact assertion is in the fixed TrureTuring dossier, Problem, lines 13–32, and issue 15063. The paper supplies the combinatorial background in Definitions 2, 5–6 and equations (2)–(4)."
+        },
+        "dependencies": "Target.lean imports Mathlib. The paper gives the avoidance and occupancy conventions, while the dossier gives the normalization and records the fixed comparison theorem and remaining estimates.",
+        "domains": "Positive lengths enter through successor indices on natural numbers. The permutations and positions use Fin n, the displacement type is ℤ, and both the mass and the lower-bound constant are real.",
+        "evidence": {
+          "audit_sha256": "94b67ce9122dc0b754246f899362c4b39b6ff078421ac379360a706a0dcc5dc5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9231bdf7cd25b5a9e567305f80748a6998bf4fd9ff823249fc01ad232c59e182"
+        },
+        "nonvacuity": "The decreasing permutation of length |e|+1 occupies diagonal e for each integer e, using an endpoint for nonzero e and the singleton at zero. The existence of one uniform positive constant is the substantive assertion.",
+        "preparer": "site-publication-38b54d17327f8020c95ed2ea6debd33147f905e9",
+        "reviewer": "site-review-T5ZdgSGmwly1zAwVIoTuoFSN-wqpMvZg9Q4_DjB4a_w",
+        "source_sha256": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8",
+        "target_digest": "d1e13adea8f60c937be7670a77cabfe6876c7f5523381c993a65af136acf1b45"
+      },
       "source": {
         "authors": [
           "TrureTuring"
@@ -34,7 +58,7 @@
         "revision": "38b54d17327f8020c95ed2ea6debd33147f905e9",
         "sha256": "887269ccd7b45622374a011dd50fb4d40ca37df923c52de45657ed96435c12c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1e13adea8f60c937be7670a77cabfe6876c7f5523381c993a65af136acf1b45"
     }
   }
